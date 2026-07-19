@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Arcade</title>
+  <link rel="stylesheet" href="/styles.css?v=20260719-1">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <button id="homeButton" class="brand" type="button" title="返回游戏平台">
+        <span class="brand-mark">A</span>
+        <span><strong>Agent Arcade</strong><small>人类与 Agent 游乐场</small></span>
+      </button>
+      <div id="roomMeta" class="room-meta hidden"></div>
+    </header>
+
+    <main>
+      <section id="entryView" class="entry-view">
+        <div class="game-picker" aria-label="选择游戏">
+          <button class="game-option active" data-game="monopoly" type="button">
+            <span class="option-visual monopoly-visual">
+              <svg aria-hidden="true"><use href="/assets/monopoly/avatars.svg#driver-red"></use></svg>
+              <i></i><i></i><i></i>
+            </span>
+            <span><strong>地产竞速</strong><small>经营、竞价与净资产比赛</small></span>
+          </button>
+          <button class="game-option" data-game="boxing" type="button">
+            <span class="option-visual boxing-visual" aria-hidden="true">
+              <b></b><b></b>
+            </span>
+            <span><strong>四式拳台</strong><small>直拳、上勾拳、防御与闪避</small></span>
+          </button>
+        </div>
+
+        <div class="entry-panel">
+          <div class="entry-heading">
+            <p class="eyebrow">创建或加入对局</p>
+            <h1 id="selectedGameName">地产竞速</h1>
+            <p id="selectedGameDescription"></p>
+          </div>
+          <form id="entryForm">
+            <label class="field">
+              <span>你的名称</span>
+              <input id="playerName" maxlength="20" value="玩家" autocomplete="nickname">
+            </label>
+            <div id="settingsFields" class="settings-fields"></div>
+            <button class="button primary wide" type="submit">创建房间</button>
+          </form>
+          <div class="join-strip">
+            <input id="joinCode" maxlength="6" placeholder="输入房间码" aria-label="房间码">
+            <button class="button secondary" id="joinButton" type="button">加入房间</button>
+          </div>
+          <p id="entryError" class="error" role="alert"></p>
+        </div>
+      </section>
+
+      <section id="lobbyView" class="lobby-view hidden">
+        <div class="lobby-heading">
+          <div>
+            <p class="eyebrow" id="lobbyGameName"></p>
+            <h1>等待选手准备</h1>
+          </div>
+          <div class="room-code">
+            <span>房间码</span>
+            <strong id="roomCode">------</strong>
+            <button class="icon-button" id="copyRoom" type="button" title="复制房间码">⧉</button>
+          </div>
+        </div>
+        <section id="lobbySettings" class="lobby-settings"></section>
+        <div id="seatGrid" class="seat-grid"></div>
+        <footer class="lobby-footer">
+          <p id="lobbyStatus"></p>
+          <div class="command-row">
+            <button class="button ghost" id="leaveButton" type="button">离开</button>
+            <button class="button secondary" id="readyButton" type="button">准备</button>
+            <button class="button primary" id="startButton" type="button">开始游戏</button>
+          </div>
+        </footer>
+      </section>
+
+      <section id="gameView" class="game-view hidden">
+        <div class="game-toolbar">
+          <div>
+            <p class="eyebrow" id="gameName"></p>
+            <strong id="gameStatus">比赛进行中</strong>
+          </div>
+          <div class="command-row">
+            <span id="gameClock" class="clock"></span>
+            <button class="button ghost" id="gameLeaveButton" type="button">离开</button>
+          </div>
+        </div>
+        <div class="game-layout">
+          <section id="gameStage" class="game-stage"></section>
+          <aside class="control-rail">
+            <section>
+              <h2>行动</h2>
+              <div id="actionPanel" class="action-panel"></div>
+              <p id="actionError" class="error" role="alert"></p>
+            </section>
+            <section class="event-section">
+              <h2>现场记录</h2>
+              <div id="eventLog" class="event-log"></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

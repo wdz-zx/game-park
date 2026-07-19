@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.log
+.pytest_cache/
+.venv/
+venv/
+env/
+dist/
+build/
+.idea/
+.vscode/
+
+# Local runtime and machine-specific files
+*.sqlite3
+*.db
+.env
+.env.*
+
